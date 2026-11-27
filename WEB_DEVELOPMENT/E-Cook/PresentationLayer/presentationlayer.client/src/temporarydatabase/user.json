@@ -1,0 +1,9 @@
+{
+  "username": "korisnik123",
+  "ime": "Stefan",
+  "prezime": "Gordic",
+  "email": "stefan@example.com",
+  "titula": "front-end designer",
+  "lozinka": "lozinka123",
+  "favorites": ["Pita sa pečurkama", "Tiramisu"]
+}

@@ -1,0 +1,101 @@
+.wholepage {
+  display: grid;
+  place-items: center;
+  background-color: #fff0db;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #fafafa;
+}
+
+.registerforma {
+  background-color: #990011;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 500px;
+  width: 40%;
+  margin: 1rem 0;
+  padding: 3rem 2rem;
+  border-radius: 50px;
+  border: 5px solid #010101;
+  box-sizing: border-box;
+}
+
+.registerforma h1 {
+  font-size: 30px;
+  margin-bottom: 1.5rem;
+}
+
+.registerforma form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.registerforma label {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.registerforma input {
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  height: 2.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+  min-width: 100%;
+  font-family: inherit;
+  color: #010101;
+}
+
+.errorMessage {
+  color: #010101;      
+  font-size: 1.1rem;   
+  margin-top: -0.7rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.registerDugme {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.registerDugme button {
+  font-size: 16px;
+  font-weight: bold;
+  color: #010101;
+  border: 2px solid #010101;
+  padding: 0.7rem 3rem;
+  background-color: #fafafa;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  width: 50%;
+  min-width: 150px;
+  align-self: right
+}
+
+.registerDugme button:hover {
+  background-color: #010101;
+  border-color: #fafafa;
+  color: #fafafa;
+}
+
+@media (max-width: 600px) {
+  .registerforma {
+    width: 90vw;
+    padding: 2rem 1.5rem;
+  }
+
+  .registerDugme button {
+    padding: 0.7rem 2rem;
+    max-width: 100%;
+  }
+}

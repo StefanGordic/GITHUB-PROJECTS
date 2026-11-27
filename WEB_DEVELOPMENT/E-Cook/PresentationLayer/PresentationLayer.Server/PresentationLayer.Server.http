@@ -1,0 +1,6 @@
+@PresentationLayer.Server_HostAddress = http://localhost:5103
+
+GET {{PresentationLayer.Server_HostAddress}}/kuvar/
+Accept: application/json
+
+###

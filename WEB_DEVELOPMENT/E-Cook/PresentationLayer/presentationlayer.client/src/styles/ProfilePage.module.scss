@@ -1,0 +1,70 @@
+.profilePage {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.profileForm {
+  flex: 1 1 350px;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+}
+
+.profileForm label {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #990011;
+}
+
+.profileForm input {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin-top: 0.3rem;
+}
+
+.errorMessage {
+  color: #ff4d4d;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.buttonGroup {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.buttonGroup button {
+  cursor: pointer;
+  padding: 0.7rem 3rem;
+  font-size: 1rem;
+  border-radius: 15px;
+  border: 2px solid #990011;
+  background-color: #fafafa;
+  font-weight: 700;
+  color: #990011;
+  transition: all 0.25s ease;
+}
+
+.buttonGroup button:hover {
+  background-color: #990011;
+  color: #fafafa;
+}
+
+.profileImageContainer {
+  flex: 1 1 300px;
+  max-width: 400px;
+}
+
+.profileImageContainer img {
+  width: 100%;
+  border-radius: 25px;
+  border: 5px solid #990011;
+  object-fit: cover;
+}

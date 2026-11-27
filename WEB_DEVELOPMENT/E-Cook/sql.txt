@@ -1,0 +1,64 @@
+CREATE TABLE [dbo].Korisnici
+(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    ime VARCHAR(50) NOT NULL,
+    prezime VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    titula VARCHAR(50)NOT NULL,
+    lozinka VARCHAR(255) NOT NULL,
+    slika VARCHAR(255)
+);
+
+CREATE TABLE [dbo].Recepti 
+(
+    idRecepta INT IDENTITY(1,1) PRIMARY KEY,
+    naziv VARCHAR(100) NOT NULL,
+    kratakopis VARCHAR(255) NOT NULL,
+    opis VARCHAR(MAX) NOT NULL,
+    vreme INT NOT NULL, 
+    kategorija VARCHAR(50) NOT NULL,
+    prosecnaOcena DECIMAL(3,2),
+    autor INT NOT NULL,
+    slikarecepta VARCHAR(255),
+    CONSTRAINT FK_Recepti_Korisnici FOREIGN KEY (autor)
+        REFERENCES Korisnici(id)
+);
+
+CREATE TABLE [dbo].Sastojci 
+(
+    idSastojka INT IDENTITY(1,1) PRIMARY KEY,
+    naziv VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE [dbo].Receptni_Sastojci 
+(
+    idReceptnogSastojka INT IDENTITY(1,1) PRIMARY KEY,
+    idRecepta INT NOT NULL,
+    idSastojka INT NOT NULL,
+    kolicina VARCHAR(50),
+    CONSTRAINT FK_RS_Recepti FOREIGN KEY (idRecepta)
+        REFERENCES Recepti(idRecepta),
+    CONSTRAINT FK_RS_Sastojci FOREIGN KEY (idSastojka)
+        REFERENCES Sastojci(idSastojka)
+);
+
+CREATE TABLE [dbo].Ocene (
+    [idOcene]       INT IDENTITY (1, 1) NOT NULL,
+    [idKorisnika]   INT NOT NULL,
+    [idRecepta]     INT NOT NULL,
+    [broj_zvezdica] INT NOT NULL,
+    PRIMARY KEY CLUSTERED ([idOcene] ASC),
+    CONSTRAINT [FK_Ocene_Korisnici] FOREIGN KEY ([idKorisnika]) REFERENCES [dbo].[Korisnici] ([id]),
+    CONSTRAINT [FK_Ocene_Recepti] FOREIGN KEY ([idRecepta]) REFERENCES [dbo].[Recepti] ([idRecepta]),
+    CHECK ([broj_zvezdica]>=(1) AND [broj_zvezdica]<=(5))
+);
+
+CREATE TABLE [dbo].Omiljeni (
+    [idOmiljenog] INT IDENTITY (1, 1) NOT NULL,
+    [idKorisnika] INT NOT NULL,
+    [idRecepta]   INT NOT NULL,
+    PRIMARY KEY CLUSTERED ([idOmiljenog] ASC),
+    CONSTRAINT [FK_Omiljeni_Korisnici] FOREIGN KEY ([idKorisnika]) REFERENCES [dbo].[Korisnici] ([id]),
+    CONSTRAINT [FK_Omiljeni_Recepti] FOREIGN KEY ([idRecepta]) REFERENCES [dbo].[Recepti] ([idRecepta])
+);

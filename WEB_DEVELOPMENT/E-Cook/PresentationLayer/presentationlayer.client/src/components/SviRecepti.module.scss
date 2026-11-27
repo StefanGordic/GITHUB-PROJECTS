@@ -1,0 +1,123 @@
+.container {
+  padding: 2rem;
+  background: #fff6e8;
+  min-height: 100vh;
+}
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.searchInput {
+  padding: 0.8rem;
+  width: 50%;
+  border: 2px solid black;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.searchDropdown {
+  position: absolute;
+  top: 3rem;
+  background: white;
+  border: 1px solid #ccc;
+  width: 50%;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 1000;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.dropdownItem {
+  display: flex;
+  padding: 0.5rem;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+
+  img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 0.5rem;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+.receptList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.receptCard {
+  display: flex;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+  cursor: pointer;
+  height: 200px;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+
+  img {
+    width: 200px;
+    object-fit: cover;
+  }
+
+  .receptInfo {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h3 {
+      margin: 0 0 0.5rem;
+    }
+
+    p {
+      margin: 0.2rem 0;
+    }
+  }
+}
+
+.deleteButton{
+  background-color: #990011;
+  color: white;
+  border: 3px solid #010101;
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 10px;
+  min-width: 100%;
+  cursor: pointer;
+}
+
+.deleteButton:hover {
+  background-color: #cc0000;
+  border-color: #000000;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
