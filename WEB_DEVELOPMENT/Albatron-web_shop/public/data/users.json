@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "username": "marko",
+    "email": "marko@albatron.rs",
+    "password": "marko123",
+    "firstName": "Marko",
+    "lastName": "Petrović",
+    "phone": "064 123 4567",
+    "address": "Bulevar oslobođenja 45",
+    "city": "Novi Sad",
+    "zip": "21000"
+  },
+  {
+    "id": 2,
+    "username": "jelena",
+    "email": "jelena@albatron.rs",
+    "password": "jelena123",
+    "firstName": "Jelena",
+    "lastName": "Jovanović",
+    "phone": "065 987 6543",
+    "address": "Knez Mihailova 12",
+    "city": "Beograd",
+    "zip": "11000"
+  },
+  {
+    "id": 3,
+    "username": "admin",
+    "email": "admin@albatron.rs",
+    "password": "admin123",
+    "firstName": "Admin",
+    "lastName": "Albatron",
+    "phone": "011 123 4567",
+    "address": "Industrijska zona bb",
+    "city": "Niš",
+    "zip": "18000"
+  }
+]
