@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView style="@style/ScreenTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Aplikacija za zakazivanje godišnjih odmora"/>
+
+    <ImageView
+        android:id="@+id/ivLoginLogo"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="Logo fakulteta"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ftn_logo" />
+
+    <TextView style="@style/FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
+        android:text="USERNAME"/>
+
+    <EditText android:id="@+id/etLoginUsername"
+        style="@style/AppField"
+        android:hint="Korisničko ime"
+        android:inputType="text"/>
+
+    <TextView style="@style/FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="PASSWORD"/>
+
+    <EditText android:id="@+id/etLoginPassword"
+        style="@style/AppField"
+        android:hint="Lozinka"
+        android:inputType="textPassword"/>
+
+    <Button android:id="@+id/btnLogin"
+        style="@style/PrimaryButton"
+        android:text="Log in"/>
+
+    <TextView android:id="@+id/tvRegisterLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Nemaš nalog? Registruj se"
+        android:textColor="@color/primary"
+        android:textStyle="bold"/>
+</LinearLayout>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/bg_card"
+    android:minWidth="280dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Državni praznik"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:gravity="center"/>
+
+    <TextView
+        android:id="@+id/tvHolidayName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Naziv praznika"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:textColor="@color/text_primary"/>
+
+    <TextView
+        android:id="@+id/tvHolidayDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Datum"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:textColor="@color/text_secondary"/>
+
+    <Button
+        android:id="@+id/btnCloseHoliday"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="16dp"
+        android:text="X"
+        android:textSize="20sp"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/rejected_text"
+        android:padding="8dp"/>
+
+</LinearLayout>

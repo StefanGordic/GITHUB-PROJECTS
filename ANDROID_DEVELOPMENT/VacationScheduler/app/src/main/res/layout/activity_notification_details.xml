@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/page_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/screen_padding">
+        <include layout="@layout/include_user_header"/>
+        <TextView style="@style/ScreenTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Obaveštenje"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/tvNotificationDetailsTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Naslov poruke" android:textColor="@color/text_primary" android:textSize="20sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvNotificationDetailsDate" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="Datum: 26.05.2026." android:textColor="@color/text_secondary"/>
+            <TextView android:id="@+id/tvNotificationDetailsDescription" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:text="Opis obaveštenja se prikazuje ovde." android:textColor="@color/text_primary" android:textSize="16sp"/>
+        </LinearLayout>
+        <Button android:id="@+id/btnBackNotificationDetails" style="@style/SecondaryButton" android:text="Nazad"/>
+    </LinearLayout>
+</ScrollView>

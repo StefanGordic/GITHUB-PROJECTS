@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1E3A5F</color>
+    <color name="primary_dark">#10243F</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="page_background">#F6F8FB</color>
+    <color name="text_primary">#171A1F</color>
+    <color name="text_secondary">#667085</color>
+    <color name="border">#D0D5DD</color>
+    <color name="approved">#DFF7E6</color>
+    <color name="approved_text">#157A42</color>
+    <color name="pending">#FFF2C7</color>
+    <color name="pending_text">#8B6500</color>
+    <color name="rejected">#FFE0E0</color>
+    <color name="rejected_text">#B42318</color>
+    <color name="danger">#D92D20</color>
+    <color name="white">#FFFFFF</color>
+    <color name="blue">#1976D2</color>
+</resources>

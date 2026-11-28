@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_background"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <include layout="@layout/include_user_header"/>
+
+    <TextView style="@style/ScreenTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sva obaveštenja"/>
+
+    <Spinner
+        android:id="@+id/spAllNotificationStatus"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_field"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAllNotifications"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"/>
+
+    <Button
+        android:id="@+id/btnBackAllNotifications"
+        style="@style/SecondaryButton"
+        android:text="Nazad"/>
+
+</LinearLayout>

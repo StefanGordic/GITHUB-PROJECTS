@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_background"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <include
+        layout="@layout/include_user_header"/>
+
+    <TextView
+        style="@style/ScreenTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Admin home"/>
+
+    <Button
+        android:id="@+id/btnAdminUsers"
+        style="@style/PrimaryButton"
+        android:text="Korisnici"/>
+
+    <Button
+        android:id="@+id/btnAdminRequests"
+        style="@style/SecondaryButton"
+        android:text="Zahtevi"/>
+
+    <Button
+        android:id="@+id/btnAdminPositions"
+        style="@style/SecondaryButton"
+        android:text="Pozicije"/>
+
+    <Button
+        android:id="@+id/btnAdminLeaves"
+        style="@style/SecondaryButton"
+        android:text="Odmori"/>
+
+    <Button
+        android:id="@+id/btnAdminChat"
+        style="@style/SecondaryButton"
+        android:text="Chat"/>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <Button
+        android:id="@+id/btnAdminLogout"
+        style="@style/SecondaryButton"
+        android:text="Log out"/>
+
+</LinearLayout>
