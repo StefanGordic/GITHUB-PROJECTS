@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "175622861922",
+    "project_id": "ekuvar-f191e",
+    "storage_bucket": "ekuvar-f191e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:175622861922:android:1bfbaf829f8365b6dccd3b",
+        "android_client_info": {
+          "package_name": "com.example.ekuvar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAat9oX5U_1ZabeAT1T5S2L-A9raBTanq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

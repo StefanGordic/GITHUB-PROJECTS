@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">eKuvar</string>
+    <string name="unesite_vase_podatke_kako_bi_ste_se_registrovali">Unesite podatke kako bi ste se registrovali</string>
+    <string name="unesite_vas_username">Unesite username</string>
+    <string name="unesite_password">Unesite password</string>
+    <string name="register">Registracija</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="ime">Ime</string>
+    <string name="prezime">Prezime</string>
+    <string name="e_mail">E-mail</string>
+    <string name="potvrdite_password">Potvrdite password</string>
+    <string name="unesite_vase_podatke_kako_bi_ste_se_ulogovali">Unesite vase podatke kako bi ste se ulogovali</string>
+    <string name="najbolje_ocenjen_recept">Najbolje ocenjen recept</string>
+</resources>
