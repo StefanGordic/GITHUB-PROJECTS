@@ -1,21 +1,21 @@
 # Animations
 
-Ovo je folder sa mojim 3D animacijama.
+This is a folder with my 3D animations.
 
 ## Jump Over Bridge Animation
 
-- Animacija je napravljena u **3ds Max**-u.
-- Auto je napravljen i izmodelovan u **Blender**-u.
-- Sve je ručno napravljeno, osim drveća i muzike.
+- The animation was made in **3ds Max**.
+- The car was created and modeled in **Blender**.
+- Everything was made by hand, except the trees and the music.
 
-Zip sadrži 3ds Max projekat (`Projekat 4-2021.max`) i gotov video (`VIDEO ZA RSIM 4-2021.mp4`).
+The zip contains the 3ds Max project (`Projekat 4-2021.max`) and the finished video (`VIDEO ZA RSIM 4-2021.mp4`).
 
-| Projekat | Preuzimanje |
+| Project | Download |
 | --- | --- |
 | Jump Over Bridge Animation | [JumpOverBridgeAnimation.zip](https://github.com/StefanGordic/GITHUB-PROJECTS/releases/download/animation-v1.0/JumpOverBridgeAnimation.zip) |
 
-## Pokretanje
+## Running
 
-1. Skinite zip fajl (link iznad, ili sa stranice [Releases](https://github.com/StefanGordic/GITHUB-PROJECTS/releases)).
-2. Raspakujte zip.
-3. Pustite `.mp4` video da pogledate animaciju, ili otvorite `.max` fajl u 3ds Max-u.
+1. Download the zip file (link above, or from the [Releases](https://github.com/StefanGordic/GITHUB-PROJECTS/releases) page).
+2. Unzip it.
+3. Play the `.mp4` video to watch the animation, or open the `.max` file in 3ds Max.

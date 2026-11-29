@@ -1,24 +1,24 @@
-# Water Quality - Analiza i klasterizacija kvaliteta vode
+# Water Quality - Water Quality Analysis and Clustering
 
-Projekat analizira merenja kvaliteta vode sa mernih stanica za 2021, 2022. i 2023. godinu. Uzorci vode su podeljeni u grupe (čista i zagađena voda) pomoću mašinskog učenja.
+The project analyzes water quality measurements from monitoring stations for 2021, 2022 and 2023. The water samples are divided into groups (clean and polluted water) using machine learning.
 
-## Šta je rađeno
+## What was done
 
-- **Priprema podataka** (`webmajning4.ipynb`): spojena su tri godišnja dataset-a (`odkv2021.csv`, `odkv2022.csv`, `odkv2023.csv`). Izdvojeno je 17 bitnih parametara kvaliteta vode: temperatura, pH, rastvoreni kiseonik, mutnoća, azot, fosfor, BPK-5 i drugi. Iz vrednosti je uklonjen znak `<`, pa su pretvorene u brojeve, a nedostajuće vrednosti su popunjene medijanom. Sređeni podaci su sačuvani u `water_quality_ml_dataset.csv`.
-- **Vizuelizacija**: histogrami raspodele parametara, odnos temperature i rastvorenog kiseonika, box plotovi parametara po godinama i korelaciona matrica (`output.png`).
-- **K-means klasterizacija**: podaci su standardizovani i podeljeni na trening i test skup (70/30). K-means sa 2 klastera deli uzorke na čistu i zagađenu vodu. Silhouette score je **0.51** na trening skupu i **0.45** na test skupu. Rezultati su prikazani preko PCA projekcije.
-- **Random Forest klasifikacija**: klasteri iz K-means-a su korišćeni kao labele za Random Forest klasifikator. Na test skupu je postignuta tačnost od **97.2%** (F1-score 0.97). Model je ocenjen i preko ROC krive.
-- **Prvi eksperiment** (`web4.ipynb`): poređenje K-means i hijerarhijske klasterizacije sa 3 klastera na manjem broju parametara, sa PCA prikazom.
+- **Data preparation** (`webmajning4.ipynb`): the three yearly datasets were merged (`odkv2021.csv`, `odkv2022.csv`, `odkv2023.csv`). 17 important water quality parameters were extracted: temperature, pH, dissolved oxygen, turbidity, nitrogen, phosphorus, BOD-5 and others. The `<` sign was removed from the values, they were converted to numbers, and missing values were filled with the median. The cleaned data was saved to `water_quality_ml_dataset.csv`.
+- **Visualization**: histograms of the parameter distributions, the relationship between temperature and dissolved oxygen, box plots of the parameters by year and the correlation matrix (`output.png`).
+- **K-means clustering**: the data was standardized and split into training and test sets (70/30). K-means with 2 clusters divides the samples into clean and polluted water. The silhouette score is **0.51** on the training set and **0.45** on the test set. The results are shown with a PCA projection.
+- **Random Forest classification**: the clusters from K-means were used as labels for a Random Forest classifier. An accuracy of **97.2%** (F1-score 0.97) was achieved on the test set. The model was also evaluated with a ROC curve.
+- **First experiment** (`web4.ipynb`): a comparison of K-means and hierarchical clustering with 3 clusters on a smaller number of parameters, with a PCA view.
 
-## Korelaciona matrica
+## Correlation matrix
 
-![Korelaciona matrica](output.png)
+![Correlation matrix](output.png)
 
-## Tehnologije
+## Technologies
 
 Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn (StandardScaler, KMeans, AgglomerativeClustering, PCA, RandomForestClassifier)
 
-## Pokretanje
+## Running
 
 ```
 pip install pandas numpy matplotlib seaborn scikit-learn jupyter

@@ -1,60 +1,60 @@
-# eKuvar – aplikacija za recepte
+# eKuvar – recipe app
 
-Android aplikacija u kojoj korisnici mogu da kreiraju, pretražuju i čitaju recepte. Svaki recept ima naziv, vreme
-pripreme, tag, sliku, spisak sastojaka i način pripreme.
+An Android app where users can create, search and read recipes. Each recipe has a name, preparation
+time, tag, image, list of ingredients and preparation method.
 
-## Funkcionalnosti
+## Features
 
-- Registracija (ime, prezime, korisničko ime, e-mail, lozinka – sa proverom unetih podataka) i prijava
-- Kreiranje recepta sa sastojcima (naziv, količina i slika sastojka) i opcionom slikom recepta
-- Svi recepti – lista svih recepata sa pretragom po nazivu
-- Moji recepti – recepti koje je kreirao prijavljeni korisnik
-- Poslednje kreiran recept – brz pregled najnovijeg recepta
-- Detaljan prikaz recepta (sastojci, način pripreme, autor)
-- Profil korisnika, izmena podataka i promena lozinke
-- Odjava
+- Registration (first name, last name, username, e-mail, password – with input validation) and login
+- Creating a recipe with ingredients (name, quantity and image of the ingredient) and an optional recipe image
+- All recipes – a list of all recipes with search by name
+- My recipes – recipes created by the logged-in user
+- Latest recipe – a quick view of the newest recipe
+- Detailed recipe view (ingredients, preparation method, author)
+- User profile, editing user data and changing the password
+- Logout
 
-## Tehnologije
+## Technologies
 
 Kotlin
 XML 
 Firebase Realtime Database
-Picasso (učitavanje slika preko URL-a)
-JUnit (unit testovi), Espresso (UI testovi)
+Picasso (loading images from a URL)
+JUnit (unit tests), Espresso (UI tests)
 
-## Pokretanje
+## Running
 
-### Opcija 1 – Android Studio emulator
+### Option 1 – Android Studio emulator
 
-1. Instalirajte [Android Studio](https://developer.android.com/studio).
-2. Klonirajte repozitorijum i u Android Studiju izaberite **File → Open** i otvorite folder `CookingApp`.
-3. Sačekajte da se završi **Gradle Sync** (prvi put skida zavisnosti, može potrajati nekoliko minuta).
-4. Otvorite **Device Manager** (desna strana ekrana) → **Create Virtual Device** → izaberite telefon (npr. Pixel 8) i sistemsku sliku **API 24 ili noviju** → **Finish**.
-5. Izaberite emulator u gornjoj traci i kliknite zeleno dugme **Run ▶** (ili `Shift + F10`).
+1. Install [Android Studio](https://developer.android.com/studio).
+2. Clone the repository, then in Android Studio choose **File → Open** and open the `CookingApp` folder.
+3. Wait for **Gradle Sync** to finish (the first time it downloads dependencies, which can take a few minutes).
+4. Open **Device Manager** (right side of the screen) → **Create Virtual Device** → choose a phone (e.g. Pixel 8) and a system image with **API 24 or newer** → **Finish**.
+5. Select the emulator in the top bar and click the green **Run ▶** button (or `Shift + F10`).
 
-### Opcija 2 – Preuzimanje aplikacije (APK)
+### Option 2 – Downloading the app (APK)
 
-Gotova aplikacija se nalazi u repozitorijumu: [`app/release/app-release.apk`](app/release/app-release.apk).
+The finished app is in the repository: [`app/release/app-release.apk`](app/release/app-release.apk).
 
-**Na telefonu:**
-1. Otvorite link ka APK fajlu na GitHub-u i kliknite **Download**.
-2. Otvorite preuzeti fajl. Ako Android pita, dozvolite **„Instaliranje nepoznatih aplikacija“** za pregledač ili menadžer fajlova.
-3. Kliknite **Instaliraj** i pokrenite aplikaciju.
+**On a phone:**
+1. Open the link to the APK file on GitHub and click **Download**.
+2. Open the downloaded file. If Android asks, allow **"Install unknown apps"** for the browser or file manager.
+3. Click **Install** and launch the app.
 
-**Na emulatoru:** prevucite `app-release.apk` mišem na prozor emulatora ili pokrenite:
+**On an emulator:** drag `app-release.apk` with the mouse onto the emulator window, or run:
 
 ```
 adb install app/release/app-release.apk
 ```
 
-## Testovi
+## Tests
 
 ```
-./gradlew test                  # unit testovi
-./gradlew connectedAndroidTest  # UI testovi (potreban pokrenut emulator)
+./gradlew test                  # unit tests
+./gradlew connectedAndroidTest  # UI tests (requires a running emulator)
 ```
 
-## Nalozi za testiranje
+## Test accounts
 
-Novi nalog se pravi kroz ekran **Registracija** u aplikaciji. Aplikacija nema posebne administratorske funkcije –
-svi korisnici imaju iste mogućnosti. 
+A new account is created through the **Registracija** (Registration) screen in the app. The app has no special administrator features –
+all users have the same capabilities. 

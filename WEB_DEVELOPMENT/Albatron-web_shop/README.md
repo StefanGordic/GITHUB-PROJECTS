@@ -1,6 +1,6 @@
-# Albatron – online prodavnica bele tehnike
+# Albatron – online home appliance store
 
-## Pokretanje
+## Running
 
 npm install
 npm run dev     

@@ -1,17 +1,17 @@
 # Game Development
 
-Ovo je folder sa video igrama.
+This is a folder with video games.
 
-## Igre
+## Games
 
-| Igra | Preuzimanje |
+| Game | Download |
 | --- | --- |
 | 3D Adventure Parkour Game | [Elevate-The-Orb-Journey.zip](https://github.com/StefanGordic/GITHUB-PROJECTS/releases/download/elevate-v1.0/Elevate-The-Orb-Journey.zip) |
 | 3D AI Racing Game | [3DAIRacingGame.zip](https://github.com/StefanGordic/GITHUB-PROJECTS/releases/download/racing-v1.0/3DAIRacingGame.zip) |
 | 3D Logic-Parkour Game | [3DLogicParkourGame.zip](https://github.com/StefanGordic/GITHUB-PROJECTS/releases/download/logic-v1.0/3DLogicParkourGame.zip) |
 
-## Pokretanje
+## Running
 
-1. Skinite zip fajl igre koju želite da igrate (link iznad, ili sa stranice [Releases](https://github.com/StefanGordic/GITHUB-PROJECTS/releases)).
-2. Raspakujte zip.
-3. Otvorite folder i pokrenite `.exe` fajl.
+1. Download the zip file of the game you want to play (link above, or from the [Releases](https://github.com/StefanGordic/GITHUB-PROJECTS/releases) page).
+2. Unzip it.
+3. Open the folder and run the `.exe` file.

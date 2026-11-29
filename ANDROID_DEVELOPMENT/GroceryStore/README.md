@@ -1,20 +1,20 @@
-# Grocery Store – prodavnica voća i povrća
+# Grocery Store – fruit and vegetable shop
 
-Demo Android aplikacija za online kupovinu voća i povrća, napisana u **Kotlinu** sa **Jetpack Compose** i
-**Material 3**. Svi podaci se čuvaju lokalno na uređaju.
+A demo Android app for buying fruit and vegetables online, written in **Kotlin** with **Jetpack Compose** and
+**Material 3**. All data is stored locally on the device.
 
-## Funkcionalnosti
+## Features
 
-- Početna strana sa dugmetom **Idi u prodavnicu**
-- Zaglavlje sa **pretragom** i **korpom** sa brojem stavki
-- **Filter** Sve / Voće / Povrće
-- Kartice proizvoda sa slikom, kratkim opisom i cenom po kg / kom / pakovanju / vezi
-- Detalji proizvoda sa opširnim opisom, izborom **količine** i dugmetom **Dodaj u korpu**
-- Korpa: izmena količine, **brisanje** (sa Poništi), ukupna cena i **plaćanje**
-- Posle plaćanja porudžbina se čuva u listi **Moje porudžbine** (sa stavkama i iznosom)
-- **Zvezdica** označava omiljene proizvode – prikazuju se u meniju **Omiljeni**
+- Home screen with a **Go to store** ("Idi u prodavnicu") button
+- Header with **search** and a **cart** showing the number of items
+- **Filter** All / Fruit / Vegetables
+- Product cards with an image, a short description and the price per kg / piece / package / bunch
+- Product details with a full description, **quantity** selection and an **Add to cart** button
+- Cart: changing the quantity, **removing** items (with Undo), total price and **checkout**
+- After checkout, the order is saved in the **My orders** ("Moje porudžbine") list (with items and the total amount)
+- A **star** marks favorite products – they are shown in the **Favorites** menu
 
-## Tehnologije
+## Technologies
 
 Kotlin 
 Jetpack Compose
@@ -22,36 +22,36 @@ Material 3
 SQLite
 JUnit 4
 
-## Pokretanje
+## Running
 
-### Opcija 1 – Android Studio emulator
+### Option 1 – Android Studio emulator
 
-1. Instalirajte [Android Studio](https://developer.android.com/studio).
-2. Klonirajte repozitorijum i u Android Studiju izaberite **File → Open** i otvorite folder `GroceryStore`.
-3. Sačekajte da se završi **Gradle Sync** (prvi put skida zavisnosti, može potrajati nekoliko minuta).
-4. Otvorite **Device Manager** (desna strana ekrana) → **Create Virtual Device** → izaberite telefon (npr. Pixel 8) i sistemsku sliku **API 30 ili noviju** → **Finish**.
-5. Izaberite emulator u gornjoj traci i kliknite zeleno dugme **Run ▶** (ili `Shift + F10`).
+1. Install [Android Studio](https://developer.android.com/studio).
+2. Clone the repository, then in Android Studio choose **File → Open** and open the `GroceryStore` folder.
+3. Wait for **Gradle Sync** to finish (the first time it downloads dependencies, which can take a few minutes).
+4. Open **Device Manager** (right side of the screen) → **Create Virtual Device** → choose a phone (e.g. Pixel 8) and a system image with **API 30 or newer** → **Finish**.
+5. Select the emulator in the top bar and click the green **Run ▶** button (or `Shift + F10`).
 
-### Opcija 2 – Preuzimanje aplikacije (APK)
+### Option 2 – Downloading the app (APK)
 
-Gotova aplikacija se nalazi u repozitorijumu: [`app/release/app-release.apk`](app/release/app-release.apk).
+The finished app is in the repository: [`app/release/app-release.apk`](app/release/app-release.apk).
 
-**Na telefonu:**
-1. Otvorite link ka APK fajlu na GitHub-u i kliknite **Download**.
-2. Otvorite preuzeti fajl. Ako Android pita, dozvolite **Instaliranje nepoznatih aplikacija** za pregledač ili menadžer fajlova.
-3. Kliknite **Instaliraj** i pokrenite aplikaciju.
+**On a phone:**
+1. Open the link to the APK file on GitHub and click **Download**.
+2. Open the downloaded file. If Android asks, allow **Install unknown apps** for the browser or file manager.
+3. Click **Install** and launch the app.
 
-**Na emulatoru:** prevucite `app-release.apk` mišem na prozor emulatora ili pokrenite:
+**On an emulator:** drag `app-release.apk` with the mouse onto the emulator window, or run:
 
 ```
 adb install app/release/app-release.apk
 ```
 
-## Testovi
+## Tests
 
 ```
 ./gradlew testDebugUnitTest
 ```
 
-Testovi su u `app/src/test` i pokrivaju korpu (`CartLogicTest`), pretragu i filter (`ProductFilterTest`),
-formatiranje cena (`FormattersTest`) i ceo tok kroz ViewModel (`StoreViewModelTest`).
+The tests are in `app/src/test` and cover the cart (`CartLogicTest`), search and filter (`ProductFilterTest`),
+price formatting (`FormattersTest`) and the whole flow through the ViewModel (`StoreViewModelTest`).

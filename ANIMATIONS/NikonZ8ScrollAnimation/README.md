@@ -1,72 +1,72 @@
 # Nikon Z 8 — Exploded View
 
-Interaktivna 3D animacija koja skrolovanjem rastavlja fotoaparat **Nikon Z 8** na delove.
-Na početku je kamera sklopljena, a kako skroluješ nadole, delovi se jedan po jedan odvajaju
-i lebde u prostoru dok ne dođu do potpunog *exploded view* prikaza — kao na servisnim
-crtežima, sa numerisanim oznakama i legendom delova.
+An interactive 3D animation that takes the **Nikon Z 8** camera apart as you scroll.
+At the start the camera is assembled, and as you scroll down, the parts separate one by one
+and float in space until they reach a full *exploded view* — like on service
+drawings, with numbered labels and a parts legend.
 
-> 🤖 **Napravljeno pomoću Claude AI-ja.** Ceo projekat — istraživanje kamere, 3D model,
-> animacija i kod — napravio je [Claude](https://claude.ai) (Anthropic) kroz
-> [Claude Code](https://claude.com/claude-code), na osnovu zahteva i povratnih informacija autora.
+> 🤖 **Made with Claude AI.** The whole project — researching the camera, the 3D model,
+> the animation and the code — was made by [Claude](https://claude.ai) (Anthropic) through
+> [Claude Code](https://claude.com/claude-code), based on the author's requests and feedback.
 
-## Šta radi
+## What it does
 
-- **Skrol vodi animaciju.** Sekcija je visoka 600vh, a scena je „zalepljena" za ekran;
-  položaj skrola određuje koliko je kamera rastavljena (0–100%).
-- **46 stvarnih delova.** Delovi i redosled rastavljanja prate pravu kameru: poklopac
-  bajoneta, šrafovi i bajonet, podloške, prednje kućište sa gripom, gumene obloge,
-  zaštitna zavesa senzora, senzor sa VR stabilizacijom, noseća ploča, matična ploča
-  (EXPEED 7, ležišta kartica, priključci), RF štit, zadnji poklopac, nosač ekrana i ekran,
-  gornji poklopac sa tražilom, EVF sklop, donji poklopac, baterija EN-EL15c, kartice i drugo.
-- **Oznake kao na servisnom crtežu.** Na kraju animacije svaki deo dobija broj, a ispod
-  modela je legenda; prelazak mišem preko stavke ističe deo.
-- **Realističan prikaz.** Studijsko osvetljenje sa softboksovima, ambijentalna okluzija
-  (GTAO), meke senke, zrnasta tekstura gume, proceduralna tekstura matične ploče,
-  natpisi na dugmadima i očitavanje na gornjem LCD-u.
+- **Scrolling drives the animation.** The section is 600vh tall and the scene is "stuck" to the screen;
+  the scroll position determines how far the camera is taken apart (0–100%).
+- **46 real parts.** The parts and the disassembly order follow the real camera: the mount
+  cap, screws and the mount, washers, the front housing with the grip, rubber covers,
+  the sensor shield, the sensor with VR stabilization, the support plate, the mainboard
+  (EXPEED 7, card slots, ports), the RF shield, the back cover, the screen bracket and the screen,
+  the top cover with the viewfinder, the EVF assembly, the bottom cover, the EN-EL15c battery, cards and more.
+- **Labels like on a service drawing.** At the end of the animation each part gets a number, and below
+  the model there is a legend; hovering over an item highlights the part.
+- **Realistic rendering.** Studio lighting with softboxes, ambient occlusion
+  (GTAO), soft shadows, a grainy rubber texture, a procedural mainboard texture,
+  button labels and a readout on the top LCD.
 
-## Mere i izvori
+## Measurements and sources
 
-Spoljašnje mere i raspored komandi očitani su sa zvaničnih Nikonovih crteža i fotografija,
-a unutrašnji delovi sa fotografija stvarnog rastavljanja:
+The outer dimensions and the layout of the controls were taken from official Nikon drawings and photos,
+and the internal parts from photos of a real teardown:
 
-- [Z 8 Reference Guide — Camera Body](https://onlinemanual.nikonimglib.com/z8/en/camera_body_9.html) (pogled odozgo i otpozadi)
-- [Nikon Z 8 — zvanična stranica proizvoda](https://imaging.nikon.com/imaging/lineup/mirrorless/z_8/)
+- [Z 8 Reference Guide — Camera Body](https://onlinemanual.nikonimglib.com/z8/en/camera_body_9.html) (top and back view)
+- [Nikon Z 8 — official product page](https://imaging.nikon.com/imaging/lineup/mirrorless/z_8/)
 - [Kolari Vision — Nikon Z8 teardown](https://kolarivision.com/nikon-z8-teardown/)
 - [Kolari Vision — Nikon Z9 teardown](https://kolarivision.com/nikon-z9-disassembly-and-teardown/)
 
-Model je napravljen kodom iz osnovnih oblika, pa nije kopija originala do milimetra:
-spoljašnjost prati zvanične crteže, a oblici unutrašnjih delova su procenjeni sa fotografija.
+The model was built in code from basic shapes, so it is not a millimeter-exact copy of the original:
+the exterior follows the official drawings, and the shapes of the internal parts are estimated from photos.
 
-## Tehnologije
+## Technologies
 
-- [Next.js](https://nextjs.org) (App Router, statički izvoz)
+- [Next.js](https://nextjs.org) (App Router, static export)
 - [Tailwind CSS](https://tailwindcss.com) v4
-- [three.js](https://threejs.org) — 3D scena, materijali i post-procesiranje
+- [three.js](https://threejs.org) — 3D scene, materials and post-processing
 - TypeScript
 
-Nema spoljnih 3D fajlova ni slika: ceo model, teksture i natpisi generišu se u kodu.
+There are no external 3D files or images: the whole model, the textures and the labels are generated in code.
 
-## Optimizacija
+## Optimization
 
-- Scena se iscrtava **samo dok se skrol menja** — u mirovanju nema nijednog frejma.
-- Kretanje je ublaženo i vezano za stvarno proteklo vreme, pa ne zavisi od brzine ekrana.
-- **Prilagođavanje kvaliteta:** ako su frejmovi uporno spori, prvo se smanjuje rezolucija,
-  a zatim se isključuje ambijentalna okluzija.
-- Sitne komponente na matičnoj ploči (oko 600) crtaju se jednim `InstancedMesh`-om,
-  a svi natpisi na dugmadima dele jednu teksturu.
-- Na uskim ekranima (telefonima) oznake i legenda se ne prikazuju.
-- Poštuje se podešavanje `prefers-reduced-motion`.
+- The scene is rendered **only while the scroll position changes** — when idle, not a single frame is drawn.
+- Movement is smoothed and tied to the actual elapsed time, so it does not depend on the screen's refresh rate.
+- **Quality adjustment:** if frames are consistently slow, the resolution is lowered first,
+  and then ambient occlusion is turned off.
+- The small components on the mainboard (around 600) are drawn with a single `InstancedMesh`,
+  and all button labels share one texture.
+- On narrow screens (phones) the labels and the legend are not shown.
+- The `prefers-reduced-motion` setting is respected.
 
-## Pokretanje
+## Running
 
-Potreban je Node.js 18.18 ili noviji.
+Node.js 18.18 or newer is required.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Zatim otvori `http://localhost:3000` i skroluj.
+Then open `http://localhost:3000` and scroll.
 
 ### Build
 
@@ -74,47 +74,47 @@ Zatim otvori `http://localhost:3000` i skroluj.
 npm run build
 ```
 
-Statički sajt se pravi u folderu `out/` i može se postaviti na bilo koji statički hosting.
-Stranica se ne otvara direktno kao fajl (`file://`) jer koristi apsolutne putanje do skripti.
+The static site is generated in the `out/` folder and can be deployed to any static hosting.
+The page cannot be opened directly as a file (`file://`) because it uses absolute paths to the scripts.
 
-## Struktura
+## Structure
 
 ```
 app/
-  layout.tsx            osnovni HTML, font i metapodaci
-  page.tsx              strana sa animacijom
-  globals.css           Tailwind tema, oznake delova i legenda
+  layout.tsx            base HTML, font and metadata
+  page.tsx              page with the animation
+  globals.css           Tailwind theme, part labels and the legend
 components/
-  ExplodedCamera.tsx    sticky sekcija, povezivanje skrola i natpisi preko scene
+  ExplodedCamera.tsx    sticky section, scroll binding and labels over the scene
 lib/z8/
-  camera.ts             proceduralni 3D model: geometrija, materijali, teksture i delovi
-  viewer.ts             renderer, svetlo, kadriranje, animacija i oznake delova
+  camera.ts             procedural 3D model: geometry, materials, textures and parts
+  viewer.ts             renderer, lighting, framing, animation and part labels
 ```
 
-### Kako se dodaje ili menja deo
+### How to add or change a part
 
-Svaki deo se pravi pozivom `part(...)` u [`lib/z8/camera.ts`](lib/z8/camera.ts):
+Each part is created by calling `part(...)` in [`lib/z8/camera.ts`](lib/z8/camera.ts):
 
 ```ts
 const add = part(
   "battery",            // id
-  [-5.2, -1.75, 3.3],   // položaj u sklopljenoj kameri (cm)
-  [0, -6.3, 5],         // pomeraj u exploded prikazu (cm)
-  0.2,                  // kašnjenje: kada u toku skrola deo kreće (0–0.5)
-  "Baterija EN-EL15c",  // naziv u legendi (bez njega deo nema oznaku)
-  [0, 0, 0.1],          // opciona rotacija na kraju (radijani)
+  [-5.2, -1.75, 3.3],   // position in the assembled camera (cm)
+  [0, -6.3, 5],         // offset in the exploded view (cm)
+  0.2,                  // delay: when during the scroll the part starts moving (0–0.5)
+  "Baterija EN-EL15c",  // name in the legend (without it the part has no label)
+  [0, 0, 0.1],          // optional final rotation (radians)
 );
 add(mesh(geometrija, M.battery), x, y, z);
 ```
 
-Kadar se sam prilagođava tako da svi delovi stanu na ekran, pa posle izmene pomeraja
-nije potrebno ručno podešavati kameru.
+The framing adjusts itself so that all parts fit on the screen, so after changing an offset
+there is no need to adjust the camera manually.
 
-## Napomena
+## Note
 
-Ovo je nezvaničan, edukativni projekat i nije povezan sa kompanijom Nikon.
-„Nikon", „Z 8", „NIKKOR" i „EXPEED" su zaštitni znaci kompanije Nikon Corporation.
+This is an unofficial, educational project and is not affiliated with Nikon.
+"Nikon", "Z 8", "NIKKOR" and "EXPEED" are trademarks of Nikon Corporation.
 
 ---
 
-Napravljeno pomoću **Claude AI-ja** · [Anthropic](https://www.anthropic.com)
+Made with **Claude AI** · [Anthropic](https://www.anthropic.com)

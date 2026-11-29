@@ -1,72 +1,72 @@
-# Vacation Scheduler – zakazivanje odmora i odsustva
+# Vacation Scheduler – scheduling vacations and leave
 
-Android aplikacija za planiranje godišnjih odmora, bolovanja i slobodnih dana u firmi.
-Zaposleni podnose zahteve za odsustvo, a administrator ih odobrava ili odbija i vodi računa da na svakoj poziciji
-uvek ima dovoljno ljudi na poslu.
+An Android app for planning annual vacations, sick leave and days off in a company.
+Employees submit leave requests, and the administrator approves or rejects them and makes sure that every position
+always has enough people at work.
 
-## Funkcionalnosti
+## Features
 
-**Zaposleni**
-- Registracija i prijava (korisničko ime + lozinka)
-- Kalendar sa obeleženim državnim i verskim praznicima i statusom zahteva (odobren / na čekanju)
-- Zakazivanje odsustva: odmor, bolovanje ili slobodan dan, sa periodom i obrazloženjem
-- Pregled broja preostalih dana odmora
-- Lista „Moji zahtevi“ sa statusom i komentarom administratora
-- Obaveštenja (npr. kada je zahtev odobren ili kada se odmor približava)
-- Chat i privatne poruke sa kolegama
-- Izmena sopstvenog profila
+**Employees**
+- Registration and login (username + password)
+- Calendar with marked public and religious holidays and request status (approved / pending)
+- Scheduling leave: vacation, sick leave or a day off, with a period and a reason
+- Overview of the number of remaining vacation days
+- "My requests" ("Moji zahtevi") list with the status and the administrator's comment
+- Notifications (e.g. when a request is approved or when a vacation is coming up)
+- Chat and private messages with colleagues
+- Editing your own profile
 
 **Administrator**
-- Pregled i izmena svih korisnika (uloga, pozicija, broj dana odmora)
-- Odobravanje i odbijanje zahteva, uz komentar
-- Pozicije: minimalan broj zaposlenih koji moraju biti prisutni i pregled prisutnih po datumu
-- Pregled svih odmora i obaveštenja
-- Chat sa zaposlenima
+- Viewing and editing all users (role, position, number of vacation days)
+- Approving and rejecting requests, with a comment
+- Positions: the minimum number of employees who must be present, and an overview of who is present on a given date
+- Overview of all vacations and notifications
+- Chat with employees
 
-## Tehnologije
+## Technologies
 Kotlin
-XML layout-i (AppCompat)
+XML layouts (AppCompat)
 Firebase Realtime Database
 kizitonwose Calendar 
 Glide
 
-## Pokretanje
+## Running
 
-### Opcija 1 – Android Studio emulator
+### Option 1 – Android Studio emulator
 
-1. Instalirajte [Android Studio](https://developer.android.com/studio).
-2. Klonirajte repozitorijum i u Android Studiju izaberite **File → Open** i otvorite folder `VacationScheduler`.
-3. Sačekajte da se završi **Gradle Sync** (prvi put skida zavisnosti, može potrajati nekoliko minuta).
-4. Otvorite **Device Manager** (desna strana ekrana) → **Create Virtual Device** → izaberite telefon (npr. Pixel 8) i sistemsku sliku **API 29 ili noviju** → **Finish**.
-5. Izaberite emulator u gornjoj traci i kliknite zeleno dugme **Run ▶** (ili `Shift + F10`).
+1. Install [Android Studio](https://developer.android.com/studio).
+2. Clone the repository, then in Android Studio choose **File → Open** and open the `VacationScheduler` folder.
+3. Wait for **Gradle Sync** to finish (the first time it downloads dependencies, which can take a few minutes).
+4. Open **Device Manager** (right side of the screen) → **Create Virtual Device** → choose a phone (e.g. Pixel 8) and a system image with **API 29 or newer** → **Finish**.
+5. Select the emulator in the top bar and click the green **Run ▶** button (or `Shift + F10`).
 
-### Opcija 2 – Preuzimanje aplikacije (APK)
+### Option 2 – Downloading the app (APK)
 
-Gotova aplikacija se nalazi u repozitorijumu: [`app/release/app-release.apk`](app/release/app-release.apk).
+The finished app is in the repository: [`app/release/app-release.apk`](app/release/app-release.apk).
 
-**Na telefonu:**
-1. Otvorite link ka APK fajlu na GitHub-u i kliknite **Download**.
-2. Otvorite preuzeti fajl. Ako Android pita, dozvolite **„Instaliranje nepoznatih aplikacija“** za pregledač ili menadžer fajlova.
-3. Kliknite **Instaliraj** i pokrenite aplikaciju.
+**On a phone:**
+1. Open the link to the APK file on GitHub and click **Download**.
+2. Open the downloaded file. If Android asks, allow **"Install unknown apps"** for the browser or file manager.
+3. Click **Install** and launch the app.
 
-**Na emulatoru:** prevucite `app-release.apk` mišem na prozor emulatora ili pokrenite:
+**On an emulator:** drag `app-release.apk` with the mouse onto the emulator window, or run:
 
 ```
 adb install app/release/app-release.apk
 ```
 
-## Nalozi za testiranje
+## Test accounts
 
-Svaki novi nalog napravljen kroz **Registraciju** dobija ulogu **zaposlenog** (`employee`).
-Ulogu **admin** može da dodeli postojeći administrator (Korisnici → izmena korisnika) ili da se ručno postavi
-polje `role` na `admin` u Firebase konzoli.
+Every new account created through **Registration** gets the **employee** role (`employee`).
+The **admin** role can be assigned by an existing administrator (Users → edit user), or by manually setting
+the `role` field to `admin` in the Firebase console.
 
-### Admin nalog
+### Admin account
 
-Korisničko ime - `kepo123@gmail.com`
-Lozinka - `kepo123`
+Username - `kepo123@gmail.com`
+Password - `kepo123`
 
-### Korisnički nalog (zaposleni)
+### User account (employee)
 
-Korisničko ime - `nikolanikolic123@gmail.com`
-Lozinka - `Nikola123$`
+Username - `nikolanikolic123@gmail.com`
+Password - `Nikola123$`
