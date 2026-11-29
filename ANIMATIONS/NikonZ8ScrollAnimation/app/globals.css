@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #f2c230;
+  --font-display: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+html {
+  background: #08090b;
+}
+
+body {
+  margin: 0;
+  color: #e4e4e7;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(120% 90% at 50% 40%, #1b1e24 0%, #0d0f12 55%, #08090b 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numerisane oznake delova - pozicionira ih viewer preko transform-a */
+.z8-badge {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #facc15;
+  color: #111;
+  font: 700 10px/18px ui-sans-serif, system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 0 0 2px rgba(8, 9, 11, 0.75);
+  will-change: transform;
+}
+
+.z8-badge.is-active {
+  background: #fff;
+  box-shadow: 0 0 0 2px #facc15, 0 0 14px 4px rgba(250, 204, 21, 0.7);
+  z-index: 2;
+}
+
+/* Legenda delova */
+.z8-legend {
+  position: absolute;
+  left: 20px;
+  right: 76px;
+  bottom: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 1px 16px;
+  font-size: 11px;
+  line-height: 17px;
+  color: #c9c9cf;
+  pointer-events: auto;
+}
+
+.z8-legend-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.z8-legend-item:hover {
+  background: rgba(250, 204, 21, 0.14);
+  color: #fff;
+}
+
+.z8-legend-item b {
+  display: inline-block;
+  min-width: 20px;
+  color: #facc15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes z8-hint {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+.z8-hint-line {
+  animation: z8-hint 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .z8-hint-line {
+    animation: none;
+  }
+}
