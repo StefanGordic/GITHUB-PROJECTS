@@ -1,5 +1,5 @@
-# Buildovi igara su preveliki za git, idu na GitHub Releases
-3DAdventureParkourGame/
-3DAIRacingGame/
+# Buildovi igara su preveliki za git, idu na GitHub Releases.
+# Ignorise se svaki folder ovde, pa i novi folderi sa igrama.
+/*/
 *.zip
 *.rar
