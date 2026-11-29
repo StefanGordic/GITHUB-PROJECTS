@@ -1,0 +1,5 @@
+# Projekti animacija su preveliki za git, idu na GitHub Releases.
+# Ignorise se svaki folder ovde, pa i novi folderi sa animacijama.
+/*/
+*.zip
+*.rar
