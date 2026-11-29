@@ -5,16 +5,23 @@ import CardItem
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
-import android.util.Log
+import android.view.View
+import android.webkit.URLUtil
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.ekuvar.R
 import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.database.FirebaseDatabase
+import com.squareup.picasso.Callback
+import com.squareup.picasso.Picasso
 
 class KreirajReceptActivity : AppCompatActivity() {
 
@@ -42,6 +49,14 @@ class KreirajReceptActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_kreiraj_recept)
 
+        // Na Android 15+ (targetSdk 35) sadrzaj ide ispod status bara, pa bi strelica
+        // za nazad i naslov bili sakriveni - dodajemo padding za sistemske trake.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
         sharedPreferences = getSharedPreferences("UserSession", MODE_PRIVATE)
         val currentUserID = sharedPreferences.getString("currentUserID", null)
         val currentUsername = sharedPreferences.getString("username", null)
@@ -59,10 +74,13 @@ class KreirajReceptActivity : AppCompatActivity() {
         returnBtn.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
+            finish()
         }
 
         recyclerView = findViewById(R.id.recyclerView)
-        adapter = CardAdapter(items)
+        adapter = CardAdapter(items) { uklonjen ->
+            Toast.makeText(this, "Sastojak \"${uklonjen.nazivSastojka}\" je uklonjen", Toast.LENGTH_SHORT).show()
+        }
         val gridLayoutManager = GridLayoutManager(this, 3)
         recyclerView.layoutManager = gridLayoutManager
         recyclerView.adapter = adapter
@@ -77,6 +95,17 @@ class KreirajReceptActivity : AppCompatActivity() {
         nazivS = findViewById(R.id.unesiSastojak)
         kolicinaS = findViewById(R.id.unesiKolicinu)
 
+        // Pregled slike iznad polja za URL (recept i sastojak)
+        prikaziPregledSlike(
+            slikaR.editText,
+            findViewById(R.id.pregledSlikeReceptaCard),
+            findViewById(R.id.pregledSlikeRecepta)
+        )
+        prikaziPregledSlike(
+            urlS.editText,
+            findViewById(R.id.pregledSlikeSastojkaCard),
+            findViewById(R.id.pregledSlikeSastojka)
+        )
 
         dodajButton = findViewById(R.id.button_dodaj)
         zavrsiButton = findViewById(R.id.button_zavrsi)
@@ -157,6 +186,41 @@ class KreirajReceptActivity : AppCompatActivity() {
                     }
 
             }
+        }
+    }
+
+    /**
+     * Prati unos URL-a u polju i prikazuje ucitanu sliku u kartici iznad polja.
+     * Kartica je sakrivena dok polje nije popunjeno validnim linkom ili ako slika ne moze da se ucita.
+     */
+    private fun prikaziPregledSlike(polje: EditText?, kartica: View, slika: ImageView) {
+        var zakazanoUcitavanje: Runnable? = null
+
+        polje?.doAfterTextChanged { tekst ->
+            zakazanoUcitavanje?.let { slika.removeCallbacks(it) }
+
+            val url = tekst?.toString()?.trim().orEmpty()
+            if (!URLUtil.isNetworkUrl(url)) {
+                Picasso.get().cancelRequest(slika)
+                slika.setImageDrawable(null)
+                kartica.visibility = View.GONE
+                return@doAfterTextChanged
+            }
+
+            // Kratko sacekamo da korisnik zavrsi unos, da ne ucitavamo sliku na svaki karakter
+            val ucitavanje = Runnable {
+                Picasso.get().load(url).into(slika, object : Callback {
+                    override fun onSuccess() {
+                        kartica.visibility = View.VISIBLE
+                    }
+
+                    override fun onError(e: Exception?) {
+                        kartica.visibility = View.GONE
+                    }
+                })
+            }
+            zakazanoUcitavanje = ucitavanje
+            slika.postDelayed(ucitavanje, 500)
         }
     }
 
