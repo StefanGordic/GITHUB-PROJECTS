@@ -1,6 +1,6 @@
 # Animations
 
-Ovo je folder sa 3D animacijama koje sam ja napravio.
+Ovo je folder sa mojim 3D animacijama.
 
 ## Jump Over Bridge Animation
 
