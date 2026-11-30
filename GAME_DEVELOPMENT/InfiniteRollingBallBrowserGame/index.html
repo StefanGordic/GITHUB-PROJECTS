@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Rolling Ball</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cyan: #00e5ff;
+      --pink: #ff2bd6;
+      --gold: #ffd23f;
+      --green: #3dff9a;
+      --orange: #ff8a1f;
+      --bg: rgba(8, 4, 24, 0.72);
+      --line: rgba(0, 229, 255, 0.35);
+      --text: #eaf6ff;
+      --dim: #8fa3c7;
+      --display: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+      --body: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #05010f; color: var(--text); font-family: var(--body); user-select: none; }
+    #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+    /* ───────── generic screens ───────── */
+    .screen {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 20;
+    }
+    .screen.visible { opacity: 1; pointer-events: auto; }
+    .screen.dim { background: radial-gradient(ellipse at center, rgba(10, 2, 30, .55), rgba(3, 0, 12, .85)); backdrop-filter: blur(3px); }
+    .panel {
+      min-width: min(420px, 92vw); max-width: 92vw; padding: 32px 36px; text-align: center;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 0 40px rgba(255, 43, 214, .18), inset 0 0 30px rgba(0, 229, 255, .06);
+    }
+    h1, h2 { font-family: var(--display); letter-spacing: .08em; }
+    h2 { font-size: 30px; margin-bottom: 22px; color: var(--cyan); text-shadow: 0 0 18px rgba(0, 229, 255, .7); }
+    .btn {
+      display: block; width: 100%; margin: 10px 0; padding: 13px 20px; cursor: pointer;
+      font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: .18em; color: var(--text);
+      background: linear-gradient(90deg, rgba(0, 229, 255, .12), rgba(255, 43, 214, .12));
+      border: 1px solid rgba(0, 229, 255, .45); border-radius: 10px; transition: all .15s ease; outline: none;
+    }
+    .btn:hover, .btn:focus-visible {
+      background: linear-gradient(90deg, rgba(0, 229, 255, .35), rgba(255, 43, 214, .35));
+      box-shadow: 0 0 22px rgba(0, 229, 255, .45); transform: translateY(-1px); border-color: var(--cyan);
+    }
+    .btn.primary { font-size: 20px; padding: 16px; border-color: var(--pink); box-shadow: 0 0 24px rgba(255, 43, 214, .35); }
+    .muted { color: var(--dim); font-size: 15px; letter-spacing: .05em; }
+
+    /* ───────── loading ───────── */
+    #loading { background: #05010f; z-index: 50; }
+    .spinner { width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; border: 3px solid rgba(0,229,255,.2); border-top-color: var(--cyan); animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ───────── main menu ───────── */
+    #main-menu { flex-direction: column; background: linear-gradient(180deg, rgba(5,1,15,.0) 40%, rgba(5,1,15,.75)); }
+    .title { text-align: center; margin-bottom: 26px; }
+    .title h1 {
+      font-size: clamp(36px, 7vw, 86px); font-weight: 900; line-height: .95;
+      background: linear-gradient(180deg, #fff 0%, #ffe6fb 35%, var(--pink) 60%, #7a1aff 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 43, 214, .6));
+    }
+    .title .sub { font-family: var(--display); letter-spacing: .6em; color: var(--cyan); text-shadow: 0 0 12px var(--cyan); margin-top: 10px; font-size: clamp(12px, 1.6vw, 18px); }
+    .menu-buttons { width: min(340px, 86vw); }
+    #menu-best { font-family: var(--display); color: var(--gold); text-shadow: 0 0 12px rgba(255, 210, 63, .6); margin: 18px 0 6px; letter-spacing: .2em; }
+    .controls { margin-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; color: var(--dim); font-size: 15px; }
+    kbd { font-family: var(--display); font-size: 11px; padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: var(--text); }
+
+    /* ───────── settings ───────── */
+    .row { display: grid; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 12px; margin: 14px 0; text-align: left; font-size: 18px; font-weight: 600; }
+    .row output { font-family: var(--display); font-size: 13px; color: var(--cyan); text-align: right; }
+    input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--cyan), var(--pink)); outline: none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px var(--cyan); cursor: pointer; }
+    input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 0 12px var(--cyan); cursor: pointer; }
+    .quality { display: flex; gap: 8px; }
+    .quality button { flex: 1; padding: 8px 0; font-family: var(--display); font-size: 12px; letter-spacing: .1em; color: var(--dim); background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; cursor: pointer; }
+    .quality button.selected { color: #fff; border-color: var(--pink); background: rgba(255, 43, 214, .22); box-shadow: 0 0 14px rgba(255,43,214,.4); }
+
+    /* ───────── credits ───────── */
+    .credits p { margin: 8px 0; font-size: 17px; }
+    .credits b { color: var(--cyan); font-family: var(--display); font-size: 13px; letter-spacing: .1em; }
+
+    /* ───────── HUD ───────── */
+    #hud { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 10; }
+    #hud.visible { opacity: 1; }
+    .hud-tl { position: absolute; top: 18px; left: 22px; display: flex; gap: 26px; }
+    .hud-tr { position: absolute; top: 18px; right: 22px; display: flex; align-items: flex-start; gap: 14px; text-align: right; }
+    .stat .label { font-family: var(--display); font-size: 11px; letter-spacing: .25em; color: var(--dim); }
+    .stat .value { font-family: var(--display); font-weight: 700; font-size: 30px; text-shadow: 0 0 14px rgba(0,229,255,.55); }
+    #hud-score { color: #fff; }
+    #hud-highscore { color: var(--gold); text-shadow: 0 0 14px rgba(255,210,63,.6); }
+    #hud.beating #hud-highscore { animation: pulse .6s ease-in-out infinite alternate; }
+    @keyframes pulse { to { transform: scale(1.08); text-shadow: 0 0 26px var(--gold); } }
+    #btn-pause {
+      pointer-events: auto; width: 46px; height: 46px; border-radius: 12px; cursor: pointer;
+      font-family: var(--display); font-weight: 900; font-size: 16px; color: var(--text);
+      background: var(--bg); border: 1px solid var(--line);
+    }
+    #btn-pause:hover { box-shadow: 0 0 16px var(--cyan); }
+    .hud-bottom { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); text-align: center; }
+    #hud-speed { font-family: var(--display); font-weight: 900; font-size: 46px; line-height: 1; text-shadow: 0 0 18px rgba(0,229,255,.8); }
+    .unit { font-family: var(--display); font-size: 12px; letter-spacing: .3em; color: var(--dim); }
+    .speed-bar { width: 240px; height: 6px; margin-top: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+    #hud-speed-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold)); box-shadow: 0 0 12px var(--pink); transition: width .1s linear; }
+    #hud-zone { position: absolute; bottom: 28px; left: 24px; font-family: var(--display); font-size: 12px; letter-spacing: .35em; color: var(--dim); }
+    #hud-next { position: absolute; bottom: 28px; right: 24px; font-family: var(--display); font-size: 12px; letter-spacing: .2em; color: var(--pink); text-shadow: 0 0 10px rgba(255,43,214,.6); }
+    #hud-combo { position: absolute; top: 92px; left: 22px; font-family: var(--display); font-weight: 900; font-size: 22px; color: var(--gold); opacity: 0; transform: scale(.8); transition: all .2s; text-shadow: 0 0 16px rgba(255,210,63,.8); }
+    #hud-combo.active { opacity: 1; transform: scale(1); }
+    #hud-status { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: .3em; }
+    #hud-status.boost { color: var(--green); text-shadow: 0 0 18px var(--green); animation: pulse .25s infinite alternate; }
+    #hud-status.slow { color: var(--orange); text-shadow: 0 0 18px var(--orange); }
+
+    #popups { position: absolute; inset: 0; overflow: hidden; }
+    .popup { position: absolute; top: 40%; transform: translate(-50%, 0); opacity: 0; font-family: var(--display); font-weight: 900; font-size: 20px; white-space: nowrap; color: #fff; text-shadow: 0 0 14px var(--cyan); }
+    .popup[data-kind=great] { color: var(--pink); text-shadow: 0 0 16px var(--pink); font-size: 24px; }
+    .popup[data-kind=gem] { color: var(--gold); text-shadow: 0 0 16px var(--gold); }
+    .popup[data-kind=boost] { color: var(--green); text-shadow: 0 0 16px var(--green); }
+    .popup[data-kind=warn] { color: var(--orange); text-shadow: 0 0 16px var(--orange); }
+    .popup.play { animation: popup 1.1s ease-out forwards; }
+    @keyframes popup {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(.6); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
+      30% { transform: translate(-50%, -6px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -70px) scale(.95); }
+    }
+
+    #toast { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); text-align: center; opacity: 0; }
+    #toast.play { animation: toast 3.2s ease forwards; }
+    #toast .t-title { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3.4vw, 40px); letter-spacing: .12em; color: #fff; text-shadow: 0 0 20px var(--pink), 0 0 40px var(--pink); }
+    #toast .t-sub { font-size: 20px; font-weight: 600; color: var(--cyan); margin-top: 6px; letter-spacing: .08em; }
+    @keyframes toast {
+      0% { opacity: 0; transform: translate(-50%, -20px) scale(1.3); letter-spacing: .5em; }
+      10% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -10px); }
+    }
+    #countdown { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); font-family: var(--display); font-weight: 900; font-size: 120px; color: #fff; opacity: 0; text-shadow: 0 0 30px var(--cyan), 0 0 60px var(--pink); }
+    #countdown.go { color: var(--green); text-shadow: 0 0 30px var(--green); }
+    #countdown.play { animation: count .8s ease-out forwards; }
+    @keyframes count { 0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); } 25% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.7); } }
+
+    #flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 15; mix-blend-mode: screen; }
+    #flash.play { animation: flash .45s ease-out forwards; }
+    @keyframes flash { 0% { opacity: var(--flash, .6); } 100% { opacity: 0; } }
+
+    /* vignette + scanlines for extra vibe */
+    #vignette { position: fixed; inset: 0; pointer-events: none; z-index: 5; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+    #scan { position: fixed; inset: 0; pointer-events: none; z-index: 6; opacity: .06; background: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px); }
+
+    /* ───────── game over ───────── */
+    #go-title { font-size: 40px; color: var(--pink); text-shadow: 0 0 22px var(--pink); margin-bottom: 6px; }
+    #go-new { display: none; font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: .2em; color: var(--gold); text-shadow: 0 0 18px var(--gold); margin: 6px 0 4px; animation: pulse .5s ease-in-out infinite alternate; }
+    #go-new.visible { display: block; }
+    .big-score { font-family: var(--display); font-weight: 900; font-size: 64px; line-height: 1.1; text-shadow: 0 0 24px rgba(0,229,255,.8); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin: 18px 0 20px; text-align: left; font-size: 17px; }
+    .grid span:nth-child(even) { text-align: right; font-family: var(--display); font-size: 14px; color: var(--cyan); }
+    .hs { font-family: var(--display); color: var(--gold); letter-spacing: .15em; }
+
+    #fps { position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%); font: 12px monospace; color: #9f9; z-index: 60; background: rgba(0,0,0,.5); padding: 2px 6px; border-radius: 4px; }
+
+    @media (max-width: 640px) {
+      .stat .value { font-size: 22px; }
+      .hud-tl { gap: 14px; }
+      #hud-speed { font-size: 34px; }
+      .row { grid-template-columns: 90px 1fr 44px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <div id="vignette"></div>
+  <div id="scan"></div>
+  <div id="flash"></div>
+
+  <!-- Loading -->
+  <div id="loading" class="screen visible">
+    <div class="panel"><div class="spinner"></div><h2>LOADING</h2><p class="muted">Initialising physics…</p></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-tl">
+      <div class="stat"><div class="label">DISTANCE</div><div class="value" id="hud-distance">0 m</div></div>
+      <div class="stat"><div class="label">SCORE</div><div class="value" id="hud-score">0</div></div>
+    </div>
+    <div class="hud-tr">
+      <div class="stat"><div class="label">HIGHSCORE</div><div class="value" id="hud-highscore">0</div></div>
+      <button id="btn-pause" title="Pause (Esc / P)">II</button>
+    </div>
+    <div id="hud-combo"></div>
+    <div id="hud-status"></div>
+    <div id="popups"></div>
+    <div id="toast"></div>
+    <div id="countdown"></div>
+    <div id="hud-zone"></div>
+    <div id="hud-next"></div>
+    <div class="hud-bottom">
+      <div id="hud-speed">0</div>
+      <div class="unit">KM/H</div>
+      <div class="speed-bar"><div id="hud-speed-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Main menu -->
+  <div id="main-menu" class="screen">
+    <div class="title">
+      <h1>INFINITE<br />ROLLING BALL</h1>
+      <div class="sub">ROLL · DODGE · SURVIVE</div>
+    </div>
+    <div class="menu-buttons">
+      <button class="btn primary" id="btn-play">PLAY</button>
+      <button class="btn" id="btn-settings">SETTINGS</button>
+      <button class="btn" id="btn-credits">CREDITS</button>
+    </div>
+    <div id="menu-best"></div>
+    <div class="controls">
+      <span><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> steer</span>
+      <span><kbd>SPACE</kbd> jump</span>
+      <span><kbd>ESC</kbd> / <kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+    </div>
+  </div>
+
+  <!-- Credits -->
+  <div id="credits-menu" class="screen dim">
+    <div class="panel credits">
+      <h2>CREDITS</h2>
+      <p><b>GAME</b><br />Infinite Rolling Ball</p>
+      <p><b>RENDERING</b><br />three.js</p>
+      <p><b>PHYSICS</b><br />Rapier (dimforge)</p>
+      <p><b>MUSIC &amp; SFX</b><br />Procedurally synthesised with the Web Audio API</p>
+      <p><b>FONTS</b><br />Orbitron &amp; Rajdhani (Google Fonts)</p>
+      <button class="btn" id="btn-credits-back" style="margin-top:20px">BACK</button>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings-menu" class="screen dim">
+    <div class="panel">
+      <h2>SETTINGS</h2>
+      <label class="row">Master <input type="range" id="set-master" min="0" max="100" /><output id="val-master"></output></label>
+      <label class="row">Music <input type="range" id="set-music" min="0" max="100" /><output id="val-music"></output></label>
+      <label class="row">SFX <input type="range" id="set-sfx" min="0" max="100" /><output id="val-sfx"></output></label>
+      <label class="row">Sensitivity <input type="range" id="set-sensitivity" min="50" max="200" /><output id="val-sensitivity"></output></label>
+      <div class="row"><span>Quality</span>
+        <div class="quality">
+          <button data-quality="low">LOW</button>
+          <button data-quality="medium">MEDIUM</button>
+          <button data-quality="high">HIGH</button>
+        </div><span></span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px">Low: no bloom/shadows · Medium: bloom · High: bloom + shadows + more particles</p>
+      <button class="btn" id="btn-settings-back">BACK</button>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause-menu" class="screen dim">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <button class="btn primary" id="btn-resume">RESUME</button>
+      <button class="btn" id="btn-restart">RESTART</button>
+      <button class="btn" id="btn-pause-settings">SETTINGS</button>
+      <button class="btn" id="btn-pause-menu">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="gameover-menu" class="screen dim">
+    <div class="panel">
+      <h2 id="go-title">CRASHED</h2>
+      <div id="go-new">★ NEW HIGHSCORE! ★</div>
+      <div class="muted">SCORE</div>
+      <div class="big-score" id="go-score">0</div>
+      <div class="hs">BEST <span id="go-high">0</span></div>
+      <div class="grid">
+        <span>Distance</span><span id="go-distance"></span>
+        <span>Bonus</span><span id="go-bonus"></span>
+        <span>Obstacles passed</span><span id="go-obstacles"></span>
+        <span>Near misses</span><span id="go-near"></span>
+        <span>Gems</span><span id="go-gems"></span>
+        <span>Top speed</span><span id="go-speed"></span>
+        <span>Time</span><span id="go-time"></span>
+      </div>
+      <button class="btn primary" id="btn-again">PLAY AGAIN</button>
+      <button class="btn" id="btn-gameover-menu">MAIN MENU</button>
+      <p class="muted" style="margin-top:8px"><kbd>R</kbd> play again · <kbd>ESC</kbd> menu</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

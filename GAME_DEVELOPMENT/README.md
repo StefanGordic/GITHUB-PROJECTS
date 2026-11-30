@@ -15,3 +15,11 @@ This is a folder with video games.
 1. Download the zip file of the game you want to play (link above, or from the [Releases](https://github.com/StefanGordic/GITHUB-PROJECTS/releases) page).
 2. Unzip it.
 3. Open the folder and run the `.exe` file.
+
+## Browser games
+
+| Game | Source code |
+| --- | --- |
+| Infinite Rolling Ball | [InfiniteRollingBallBrowserGame](InfiniteRollingBallBrowserGame) |
+
+Browser games are run from the source code with Node.js; the steps are in the game's own README.
