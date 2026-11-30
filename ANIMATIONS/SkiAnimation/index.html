@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050b16" />
+    <title>Ski Animation</title>
+  </head>
+  <body>
+    <main>
+      <!-- Tall section: its scroll length drives the camera move and the cover. -->
+      <section class="hero" data-hero aria-label="Animated alpine scene with a skier">
+        <div class="stage">
+          <canvas class="canvas" data-canvas></canvas>
+          <!-- Dark cut between two runs, driven by the render loop. -->
+          <div class="cut" data-cut aria-hidden="true"></div>
+          <!-- Slowly covers the animation while scrolling down. -->
+          <div class="cover" data-cover aria-hidden="true"></div>
+          <div class="unsupported" role="status">This animation needs WebGL 2, which this browser does not provide.</div>
+          <div class="loader" data-loader role="status">
+            <span class="loader-bar" aria-hidden="true"></span>
+            <span class="sr-only">Loading the animation</span>
+          </div>
+        </div>
+      </section>
+      <!-- Where the scroll ends up. Replace with the next section of your page. -->
+      <section class="after" aria-hidden="true"></section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

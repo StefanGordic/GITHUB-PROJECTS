@@ -1,0 +1,128 @@
+:root {
+  /* The colour the animation fades into, and the page behind it. */
+  --cover: #050b16;
+  --ice: #9fe8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--cover);
+}
+
+/* The section is taller than the screen; the stage sticks while it scrolls past. */
+.hero {
+  position: relative;
+  height: 240svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cut,
+.cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--cover);
+  opacity: 0;
+}
+
+.after {
+  height: 100svh;
+  background: var(--cover);
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--cover);
+}
+
+.loader-bar {
+  position: relative;
+  display: block;
+  width: 11rem;
+  height: 1px;
+  overflow: hidden;
+  background: rgb(244 248 252 / 0.2);
+}
+
+.loader-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 33%;
+  background: var(--ice);
+  animation: load 1.3s ease-in-out infinite;
+}
+
+@keyframes load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.unsupported {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  padding: 1rem;
+  color: #f4f8fc;
+  font: 1rem/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+.is-unsupported .unsupported {
+  display: grid;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-bar::after {
+    animation: none;
+  }
+}
+
+/* Performance readout, shown with ?stats. */
+.stats {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background: rgb(5 11 22 / 0.8);
+  color: #9fe8ff;
+  font: 12px/1.5 ui-monospace, monospace;
+  pointer-events: none;
+}
